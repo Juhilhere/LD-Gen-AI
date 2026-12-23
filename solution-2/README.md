@@ -1,6 +1,6 @@
 # AI Interview Feedback System
 
-Backend API built with Express and LangChain (`ChatGoogle`) to evaluate technical interview answers.
+Backend API built with Express and LangChain (`ChatGroq`) to evaluate technical interview answers.
 
 ## Setup
 
@@ -10,7 +10,7 @@ npm install
 cp .env.example .env
 ```
 
-Add your `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, `PORT`) to `.env`.
+Add your `GROQ_API_KEY` (and optional `GROQ_MODEL`, `PORT`) to `.env`.
 
 ## Run
 

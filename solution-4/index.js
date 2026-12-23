@@ -60,7 +60,8 @@ const agent = createAgent({
 Always call get_university_information before answering any question about university rules, dates, or policies.
 Available topics are: attendance, examination, fees, library, assignments, and scholarship.
 If a student asks about multiple topics, call the tool for each topic.
-If the tool returns found: false or the question is about something not covered (like hostel Wi-Fi passwords), clearly state that the information is unavailable. Do not invent policies, penalties, or guarantees (for example, meeting the scholarship CGPA only makes a student eligible to apply, not guaranteed to receive it).`,
+If the tool returns found: false or the question is about something not covered (like hostel Wi-Fi passwords), clearly state that the information is unavailable.
+State only facts returned by the tool. Never invent policies, penalties, or consequences (for example, for attendance below 75%, only state that it is below the 75% minimum and suggest contacting academic administration — do not mention exam ineligibility, probation, or warnings). For scholarships, note that meeting the CGPA only makes a student eligible to apply, not guaranteed to receive it.`,
 });
 
 function getMessageText(message) {

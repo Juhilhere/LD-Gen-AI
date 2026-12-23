@@ -10,7 +10,7 @@ npm install
 cp .env.example .env
 ```
 
-Set `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, `PORT`) in `.env`.
+Set `GROQ_API_KEY` (and optional `GROQ_MODEL`, `PORT`) in `.env`.
 
 ## Run
 

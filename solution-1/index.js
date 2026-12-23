@@ -1,5 +1,5 @@
 import express from "express";
-import { ai, model } from "./gemini.js";
+import { groq, model } from "./groq.js";
 
 const app = express();
 app.use(express.json());
@@ -63,26 +63,30 @@ app.post("/support/reply", async (req, res) => {
   }
 
   try {
-    const result = await ai.models.generateContent({
+    const completion = await groq.chat.completions.create({
       model,
-      contents: buildUserPrompt({
-        customerName: customerName.trim(),
-        complaint: complaint.trim(),
-        tone: normalizedTone,
-      }),
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
-      },
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: SYSTEM_INSTRUCTION },
+        {
+          role: "user",
+          content: buildUserPrompt({
+            customerName: customerName.trim(),
+            complaint: complaint.trim(),
+            tone: normalizedTone,
+          }),
+        },
+      ],
     });
 
-    const response = result.text?.trim();
+    const response = completion.choices[0]?.message?.content?.trim();
     if (!response) {
       return res.status(502).json({ error: "AI service returned an empty response" });
     }
 
     return res.status(200).json({ response });
   } catch (error) {
-    console.error("Gemini call failed:", error.message);
+    console.error("Groq call failed:", error.message);
     return res.status(502).json({ error: "AI service failed" });
   }
 });

@@ -1,6 +1,6 @@
 # Assignment 01 — AI Customer Support Assistant
 
-Express backend using the native Google Gemini SDK (`@google/genai`) to draft policy-grounded customer support replies.
+Express backend using the Groq SDK (`groq-sdk`) to draft policy-grounded customer support replies.
 
 ## Setup
 
@@ -10,7 +10,7 @@ npm install
 cp .env.example .env
 ```
 
-Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL` and `PORT`) in `.env`.
+Set `GROQ_API_KEY` (and optionally `GROQ_MODEL` and `PORT`) in `.env`.
 
 ## Run
 
@@ -46,4 +46,4 @@ Success (`200 OK`):
 
 Errors:
 - `400 Bad Request`: invalid JSON or missing/invalid request fields
-- `502 Bad Gateway`: upstream Gemini error or empty response
+- `502 Bad Gateway`: upstream AI error or empty response
